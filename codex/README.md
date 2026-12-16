@@ -6,12 +6,6 @@ Portable Codex support has three layers:
 - `.codex/agents/` — explorer, reviewer, and documentation-researcher role layers.
 - `codex/skills/` and `codex/references/` — vendored skills and supporting references.
 
-OpenCode consumes the same vendored skills through `opencode.json` and
-`scripts/sync-opencode.mjs`. The sync flattens nested Codex skill bundles into
-OpenCode's user-wide skill directory and converts Codex TOML role layers into
-OpenCode Markdown subagents. OpenCode project agents live in
-`.opencode/agents/`.
-
 The default installer copies the shared pack and selected Codex extras into
 `~/.agents/skills/`, along with missing game references. It updates only its
 marked routing block in `$CODEX_HOME/AGENTS.md` (default `~/.codex/AGENTS.md`).

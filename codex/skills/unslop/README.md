@@ -465,7 +465,6 @@ This skill follows the [Agent Skills specification](https://agentskills.io) and 
 - Claude Code
 - Cursor
 - Codex
-- OpenCode
 - Cline
 - Roo Code
 - And [35+ other agents](https://github.com/vercel-labs/skills#supported-agents)

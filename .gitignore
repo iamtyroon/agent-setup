@@ -1,14 +1,9 @@
 ﻿.claude/
 .codegraph/
 .agents/
+.opencode/
 .cursor/
 .gemini/
-.opencode/*
-!.opencode/
-!.opencode/agents/
-!.opencode/agents/*.md
-!.opencode/plugins/
-!.opencode/plugins/*.ts
 nul
 
 # Scratch output and personal drafts - not part of the portable setup

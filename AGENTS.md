@@ -30,19 +30,15 @@ state-changing workflows explicit-only: `grill-me`, `user-context`, `share`, and
 `ponytail-review` skills are one-shot reports, not edits — leave them explicit-only
 unless the user names the specific one.
 
-## Codex and OpenCode support
+## Codex support
 
 - Keep `.codex/config.toml` portable: no machine paths, credentials, tokens, or session data.
 - Keep Codex roles in `.codex/agents/` and Codex-only extras under `codex/skills/`. Keep the shared pack under `skills/` and its routing in `instructions/unified-routing.md`.
-- Keep `opencode.json` portable: no machine paths, credentials, tokens, or session data.
-- Keep OpenCode project agents in `.opencode/agents/`; `scripts/sync-opencode.mjs` converts Codex TOML roles for user-wide OpenCode use.
 - Installer changes must remain idempotent and preserve existing user config.
 - `scripts/sync-codex-config.mjs` adds missing Codex sections without replacing existing sections.
-- `scripts/sync-opencode.mjs` copies valid Codex skills into OpenCode's flat skill directory and preserves existing OpenCode agents.
 
 ## Verification
 
 - Parse `install.ps1`, run `bash -n install.sh`, and run `node --test scripts/install-skills.test.mjs`.
 - Run `node scripts/sync-codex-config.mjs --check` against a temporary config when changing sync behavior.
-- Run `node scripts/sync-opencode.mjs --check` against a temporary target when changing OpenCode sync behavior.
 - Review `git diff` before commit.

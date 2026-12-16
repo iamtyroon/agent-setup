@@ -32,8 +32,8 @@ Level sticks until changed or session end.
 | **ponytail-help** | `/ponytail-help` | This card. |
 
 In Codex CLI and the IDE extension, invoke skills with `$ponytail:ponytail`,
-`$ponytail:ponytail-review`, or `$ponytail:ponytail-help`. Claude Code and OpenCode use the
-slash-command forms above (OpenCode ships all six as slash commands).
+`$ponytail:ponytail-review`, or `$ponytail:ponytail-help`. Claude Code uses the
+slash-command forms above.
 
 ## Deactivate
 
