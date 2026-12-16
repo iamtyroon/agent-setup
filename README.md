@@ -1,121 +1,39 @@
-﻿# agent-setup
+# Agent Setup
 
-My AI coding-agent toolkit. One script reproduces the full setup on any computer, for Claude Code, Codex, OpenCode, and Antigravity.
+Install one unified skill setup across your coding agents. Pick the workflow by what you want to do, not by memorizing every specialist.
 
-## What it installs
+## Install on a new computer
 
-| Layer | Tool | What it does |
-|---|---|---|
-| [tokless](https://github.com/HoangP8/tokless) | caveman | Terse output - ~65% fewer tokens |
-| | ponytail | Lazy-senior-dev minimalism, no over-engineering |
-| | rtk | Compresses command output before it hits the LLM |
-| | codegraph | Pre-indexed code knowledge graph (MCP) |
-| | context-mode | Sandboxed tool output + session memory (MCP) |
-| [ECC](https://github.com/affaan-m/ECC) | minimal + core profiles | Skills, rules, agents, commands (/plan, /code-review, /learn, ...) |
-| [impeccable](https://github.com/pbakaus/impeccable) | design skill | 23 design commands + detector rules |
-| [karpathy-guidelines](https://github.com/forrestchang/andrej-karpathy-skills) | vendored | Always-on coding discipline: think first, simplify, surgical edits, verifiable goals |
-| [ponytail](https://github.com/dietrichgebert/ponytail) | vendored | Always-on lazy-senior-dev minimalism, plus 5 one-shot report commands |
-| Codex | `.codex/` + `codex/` | Portable config, multi-agent roles, MCP baseline, and vendored skills |
-| OpenCode | `opencode.json` + `.opencode/` | Project MCP baseline, agents, rtk plugin, and Codex-skill sync |
-| Personal | `claude/skills/` | 12 design skills (brandkit, gpt-taste, minimalist-ui, ...) + always-on skills |
-| Personal | `claude/CLAUDE.md` | Global instructions for all projects |
+Install Node.js 22+ and the coding clients you want to use. Clone this repo, then run:
 
-## Install (new computer)
+- Windows (PowerShell): `.\install.ps1`
+- macOS / Linux: `bash install.sh`
+- Preview changes: `node scripts/install-skills.mjs --dry-run`
+- Choose clients: `node scripts/install-skills.mjs --targets codex,claude,opencode`
 
-Prereqs: Node.js + npm. Agents you use (Claude Code, Codex, OpenCode) installed first.
+The default is all supported clients. It installs user-level files, not the clients. No package downloads, hooks, sign-in data, or MCP settings are installed. It leaves a different existing skill alone and reports the conflict. On reinstall, unchanged files are skipped and only the marked routing block in global instructions is updated. A project or client can override or disable skill discovery.
 
-**Windows (PowerShell):**
-```powershell
-git clone https://github.com/iamtyroon/agent-setup
-cd agent-setup
-.\install.ps1
-```
+| Client | Global skills | Global routing |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/api/reference/cli) | `~/.agents/skills/` | `${CODEX_HOME:-~/.codex}/AGENTS.md` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` (or `CLAUDE_CONFIG_DIR`) | `CLAUDE.md` in that config directory |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/` (honors XDG and `OPENCODE_CONFIG_DIR`) | `AGENTS.md` in that config directory |
+| [Cursor / Grok Build](https://docs.grok.com/build/agents-window/skills) | `~/.cursor/skills/` (Grok terminal also finds the pack via the shared Codex folder when both targets are installed) | Paste [Unified Routing](instructions/unified-routing.md) into User Rules for always-on guidance |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` | `~/.gemini/GEMINI.md` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/` | `~/.gemini/GEMINI.md` |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) and [VS Code Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `~/.copilot/skills/` (Copilot CLI honors `COPILOT_HOME`) | Copilot CLI reads `~/.copilot/copilot-instructions.md`; VS Code discovers the skill files |
 
-**macOS / Linux:**
-```bash
-git clone https://github.com/iamtyroon/agent-setup
-cd agent-setup
-./install.sh
-```
+Open a fresh session or use your client's skill reload command. Try “mock up a product hero for a bicycle shop” or “help me plan a change in this repo.” Clients differ in slash commands and available tools; if a slash command isn't listed, ask for the installed skill by name. Remote or cloud sessions need the pack on their own machine.
 
-Then restart your agent sessions.
+## What gets installed
 
-## Update on an existing computer
+- [Unified routing](instructions/unified-routing.md) is the common behavior. Frontend Design and UI Mockups use the same design choices without asking twice. UI Mockups can route to branding, Taste, UI Motion or Genjutsu, and Three.js when relevant.
+- `skills/` contains the shared pack. It includes the coding defaults, frontend specialists, Testing, Project Planning, Code Review, Agent Setup, Agent Workflows, and the video-script pair. The portable Taste edition keeps Regular Taste and GPT Taste without a Stop hook or an asset download.
+- Existing Codex game, Roblox, TouchDesigner, and personal utilities plus both clients' Ponytail reports remain in the repo. The installer includes the selected native extras and Codex game references. Old aliases already covered by the unified routes are not installed. It doesn't delete an older copy on an existing machine.
+- Tooling such as CodeGraph, Context Mode, rtk, ECC, and MCPs is separate from these skill files. Keep existing connections or install the tools you want independently. The Codex config and role templates remain under `.codex/`; [Codex notes](codex/README.md) cover optional setup. The pack does not restore the old OpenCode plugin or project agents.
 
-```
-tokless update
-ecc auto-update
-git pull && ./install.sh   # or .\install.ps1
-```
+See [upstream notices](notices/README.md) for attributions.
 
-## Repo layout
+## Verify installer changes
 
-```
-install.ps1        Windows installer
-install.sh         macOS/Linux installer
-AGENTS.md          Repo instructions loaded by Codex
-.codex/config.toml Project-local Codex baseline and portable MCP servers
-.codex/agents/     Codex multi-agent role layers
-codex/skills/      Vendored Codex skills copied to the global Codex skill path
-codex/references/  Shared references for the vendored OpenAI game-studio slice
-codex/AGENTS.md    Optional global Codex guidance
-opencode.json      Project-local OpenCode MCP and skill-permission baseline
-.opencode/agents/  OpenCode subagents mirroring the Codex baseline roles
-.opencode/plugins/ OpenCode-native rtk command-rewrite plugin
-scripts/           Cross-platform setup helpers
-claude/CLAUDE.md   Global Claude instructions
-claude/skills/     Personal skills (copied to ~/.claude/skills)
-```
-
-Codex and OpenCode config, agent roles, skill details, and source links live in
-[`codex/README.md`](codex/README.md) and [`opencode/README.md`](opencode/README.md).
-
-`ponytail` and `karpathy-guidelines` are vendored under both `codex/skills/` and
-`claude/skills/`, so one install reaches Codex, OpenCode, and Claude Code. The
-installer runs tokless wiring for Codex.
-
-In Codex, `caveman` and `i-have-adhd` are automatic defaults. Their short rules
-also live in `AGENTS.md`, so behavior does not depend on a skill command.
-`karpathy-guidelines` and `ponytail` are always-on: load both at the start of any
-coding task. `karpathy-guidelines` decides scope, `ponytail` decides size; on
-conflict take the smaller diff. Relevant skills autoload from their descriptions.
-`grill-me`, `user-context`, `share`, and `yeet` remain explicit-only because they
-are intrusive or change state. `ponytail-audit`, `ponytail-debt`, `ponytail-gain`,
-`ponytail-help`, and `ponytail-review` are one-shot reports, not edits, so they stay
-explicit-only too. `unslop` and `impeccable` activate when the task matches their
-descriptions or when you invoke them directly.
-
-Safe to re-run: every step is idempotent.
-
-The Codex config sync is add-only. It adds missing MCP, feature, and agent
-sections to `$CODEX_HOME/config.toml`; it preserves existing sections and
-credentials. Existing global `AGENTS.md` and agent role files are preserved.
-
-## OpenCode support
-
-Run OpenCode from this repository root. `opencode.json` provides the portable
-GitHub, Context7, Exa, Memory, Playwright, Sequential Thinking, and Godot MCP
-baseline. `tokless` continues to wire machine-local `codegraph` and
-`context-mode` entries. `.opencode/plugins/rtk.ts` rewrites supported shell
-commands through the installed `rtk` binary.
-
-The installer runs `scripts/sync-opencode.mjs`. It flattens every valid
-`codex/skills/**/SKILL.md` bundle, plus valid skills found in the local Codex
-skill and plugin caches, into OpenCode's user-wide skill directory. It also
-converts Codex TOML roles into OpenCode Markdown agents. Existing OpenCode
-agents and configuration are preserved; managed skill files are refreshed.
-
-OpenCode session history, project registry, credentials, plugin cache, and MCP
-cache stay in user-local application data. They are intentionally not committed
-to this repository.
-
-Codex remote plugins do not have a universal OpenCode plugin format. Their
-portable skill payloads and MCP baseline are synced here; OpenCode-native plugins
-remain user-installed in OpenCode's global config.
-
-## Notes / known quirks
-
-- **tokless binary locked:** if tokless is already installed, its binary may be locked by a running agent process, so the installer skips the download. Upgrade with `tokless update` after closing agent sessions.
-- **Step order matters:** ECC and impeccable installs can overwrite agent MCP config, so tokless wiring runs last. If `tokless doctor` ever reports missing tools after another install, re-run `tokless --agents claude,opencode,codex,antigravity`.
-- **`ecc doctor` warnings:** "drifted managed files" warnings are expected — tokless and impeccable touch ECC-managed configs. Not an error; the installer treats them as non-fatal.
-- **Project-local artifacts:** impeccable installs into the current directory too; `.gitignore` keeps those (`.claude/`, `.codegraph/`, etc.) out of the repo.
+Run `node --test scripts/install-skills.test.mjs` to exercise dry-run, installs into a temporary home, conflicts, and repeat installations. Syntax-check both launchers before merging. The test never writes to your real home.

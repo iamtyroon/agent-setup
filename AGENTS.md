@@ -1,6 +1,6 @@
 # agent-setup
 
-Portable AI-agent setup for Claude Code, Codex, OpenCode, and Antigravity.
+Portable AI-agent skills and routing for Codex, Claude Code, OpenCode, Cursor, Gemini CLI, Antigravity, and Copilot.
 
 ## Always-on response defaults
 
@@ -33,7 +33,7 @@ unless the user names the specific one.
 ## Codex and OpenCode support
 
 - Keep `.codex/config.toml` portable: no machine paths, credentials, tokens, or session data.
-- Keep Codex roles in `.codex/agents/` and vendored skills under `codex/skills/`.
+- Keep Codex roles in `.codex/agents/` and Codex-only extras under `codex/skills/`. Keep the shared pack under `skills/` and its routing in `instructions/unified-routing.md`.
 - Keep `opencode.json` portable: no machine paths, credentials, tokens, or session data.
 - Keep OpenCode project agents in `.opencode/agents/`; `scripts/sync-opencode.mjs` converts Codex TOML roles for user-wide OpenCode use.
 - Installer changes must remain idempotent and preserve existing user config.
@@ -42,7 +42,7 @@ unless the user names the specific one.
 
 ## Verification
 
-- Parse `install.ps1` and run `bash -n install.sh`.
+- Parse `install.ps1`, run `bash -n install.sh`, and run `node --test scripts/install-skills.test.mjs`.
 - Run `node scripts/sync-codex-config.mjs --check` against a temporary config when changing sync behavior.
 - Run `node scripts/sync-opencode.mjs --check` against a temporary target when changing OpenCode sync behavior.
 - Review `git diff` before commit.

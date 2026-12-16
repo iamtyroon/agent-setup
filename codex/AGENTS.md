@@ -1,7 +1,6 @@
 # Codex global baseline
 
-This file is installed as global Codex guidance only when no user
-`$CODEX_HOME/AGENTS.md` exists. Existing user guidance is preserved.
+This is an optional baseline; the installer merges the shared routing block without replacing user instructions.
 
 - Read the active project `AGENTS.md` before changing files.
 - Use `.agents/skills/` for Codex skills; this setup copies vendored skills there.
@@ -16,3 +15,5 @@ This file is installed as global Codex guidance only when no user
   verification after changes.
 
 Project-local Codex roles and portable MCP defaults live in `.codex/`.
+
+Portable route source: [Unified Routing](../instructions/unified-routing.md).

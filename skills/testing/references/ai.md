@@ -1,0 +1,4 @@
+# AI and regression
+
+- **Model, prompt or agent behavior:** use eval-harness. Record the baseline, candidate and expected outcome. Start with representative normal, boundary and previously failing cases. Prefer deterministic rubrics or code checks where possible; use a human or approved evaluator for subjective cases. Compare the same cases and scoring across versions, rerun stochastic cases when useful, and report both wins and regressions. Keep evaluation data private and separate from training fixtures.
+- **AI-written application code that might regress:** use ai-regression-testing for repeatable behavior tests, mocked API boundaries and synthetic fixtures. Check sandbox-versus-production differences without writing to production. A model-output eval is not a substitute for a software test.

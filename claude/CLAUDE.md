@@ -213,3 +213,5 @@ ctx_search(queries:["auth endpoint","rate limits"], source:"api-docs")
 Shell stays for git, mkdir, rm, mv, installs, tests. Write/Edit for file changes; ctx subprocess writes aren't host edits.
 
 Windows: `pwsh -NoProfile -Command`, absolute paths, `X:\` maps to `/x/`, quote spaces.
+
+Portable route source: [Unified Routing](../instructions/unified-routing.md).

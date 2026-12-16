@@ -1,0 +1,3 @@
+# Concept boards
+
+Show the idea first. A compact board can include the clean mark, the construction or rationale, palette roles, typography, and two real applications. Use consistent spacing and a hierarchy the reader can scan; skip tiny filler labels. Choose the board format for the brief, not a mandatory grid. Show alternative directions with comparable evidence and label them as concepts. Use rendered imagery for atmosphere where helpful, but keep exact logos, text, colors, and tokens as editable outputs. If imagery is unavailable, use a simple local layout with typography, swatches and vector plates.

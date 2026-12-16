@@ -12,12 +12,16 @@ OpenCode's user-wide skill directory and converts Codex TOML role layers into
 OpenCode Markdown subagents. OpenCode project agents live in
 `.opencode/agents/`.
 
-The installer copies skills and missing role files into `$CODEX_HOME`, then runs
-`scripts/sync-codex-config.mjs`. Sync is add-only: existing config sections,
-credentials, global `AGENTS.md`, and custom agent roles remain untouched.
+The default installer copies the shared pack and selected Codex extras into
+`~/.agents/skills/`, along with missing game references. It updates only its
+marked routing block in `$CODEX_HOME/AGENTS.md` (default `~/.codex/AGENTS.md`).
+Existing skills with different content, role files, MCP config, and credentials
+are not overwritten.
 
-`codex/AGENTS.md` is copied as global guidance only when no user global
-`AGENTS.md` exists. The repo root `AGENTS.md` remains the project-specific guide.
+If you explicitly want the optional Codex config template, review
+`.codex/config.toml` and use `scripts/sync-codex-config.mjs` in check mode before
+applying it. Review and copy any desired roles from `.codex/agents/` separately.
+The repo root `AGENTS.md` is project-specific.
 
 ## Vendored skills
 
@@ -43,8 +47,7 @@ The `game-studio` slice includes `react-three-fiber-game`, `three-webgl-game`,
 shared references are copied to the user-wide `.agents/references` directory so
 relative playbooks resolve. Sprite-processing scripts are intentionally excluded.
 
-The installer copies these folders into the detected user-wide Codex skills
-directory. It does not remove other skills.
+The shared pack supersedes the old Impeccable and Unslop defaults. The legacy static-analysis bundle is preserved in this repo but not included in the automatic install. Roblox child skills are installed as individual folders; other existing skills are not removed.
 
 Snapshot refs: `impeccable@f88b2837a7d7`, `unslop@d81f5196167d`,
 `i-have-adhd@e7555fcaf612`, `mattpocock/skills@9c9f36ccd399`,
