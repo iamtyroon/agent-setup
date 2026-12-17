@@ -11,11 +11,18 @@ Install one unified skill setup across your coding agents. Pick the workflow by 
 3. Pick clients, tools, and CLI packs in the terminal. Review the plan, then type y to apply it.
 4. If you selected T3 Code, open it and sign in to any providers that aren't already authenticated.
 
-Use `--yes` to install the recommended defaults without the menu, or `--dry-run` to preview them. Example: `node scripts/install.mjs --targets codex,claude --tools playwright,gh --editors roblox`. Use `--tools none` to install only skills. Editor choices point you to setup instructions; they never enable editor permissions automatically.
+| If you want to… | Run from the repo root |
+| --- | --- |
+| Preview the same defaults as the full unattended install | `node scripts/install.mjs --yes --dry-run` |
+| Install those defaults without the menu | `node scripts/install.mjs --yes` |
+| Install skills only, without tool downloads | `node scripts/install.mjs --skills-only` |
+| Install for Codex and Claude with only Playwright and GitHub CLI | `node scripts/install.mjs --targets codex,claude --tools playwright,gh` |
+
+To include the Roblox Studio setup guide, add `--editors roblox`. Editor choices give you manual setup instructions; they do not turn on MCPs or grant editor permissions.
 
 The launcher installs user-level skills for all supported clients and provisions the selected tools: Playwright with Chromium, Context7 CLI, CodeGraph CLI, T3 Code, GitHub CLI (`gh`), RTK, and Tokless. It doesn't install provider CLIs, hooks, or MCP connections. Existing different skills are reported rather than overwritten. Reinstalling updates only the marked routing block in global instructions. A project or client can override or disable skill discovery.
 
-Run the same launcher with `--dry-run` to preview the full setup, `--skills-only` for the former offline behavior, or `--tools-only` to retry just tooling. Use `--open-t3` to start the local T3 web app from the launcher where supported; otherwise open T3 Code or run `t3 --host 127.0.0.1`. The installer does not start a background service or enable remote access.
+Add `--dry-run` to preview any custom selection without making changes, or use `--tools-only` to retry just tooling. Use `--open-t3` to start the local T3 web app from the launcher where supported; otherwise open T3 Code or run `t3 --host 127.0.0.1`. The installer does not start a background service or enable remote access.
 
 ### GitHub CLI
 
@@ -23,7 +30,7 @@ Use `gh` for GitHub instead of adding a GitHub MCP. Existing installs are preser
 
 ### T3 Code and existing accounts
 
-The installer detects supported CLI binaries on this machine and seeds a fresh T3 profile with a portable subset of the original appearance, interaction, and provider choices. For Codex, Claude Code, OpenCode and Antigravity, the preset only enables the CLI adapters it detects. T3 uses the local provider's existing session and verifies readiness when it opens. If a provider is missing or signed out, install it or sign in under **Settings → Providers**. Sign-ins on a different machine don't transfer. The installer never copies passwords, API keys, session files, chat history, browser profiles, or machine-local paths, and leaves either existing T3 settings file untouched.
+The installer detects supported CLI binaries on this machine and seeds a fresh T3 profile with a portable subset of the original appearance, interaction, and provider choices. For Codex, Claude Code, OpenCode and Antigravity, the preset only enables the CLI adapters it detects. T3 uses the local provider's existing session and verifies readiness when it opens. If a provider is missing or signed out, install it or sign in under **Settings > Providers**. Sign-ins on a different machine don't transfer. The installer never copies passwords, API keys, session files, chat history, browser profiles, or machine-local paths, and leaves either existing T3 settings file untouched.
 
 The usual install uses T3's official npm launcher for Windows, Linux, and Apple Silicon. Intel Macs need Homebrew for the official desktop app. Playwright may need system browser dependencies on Linux. The installer attempts to download Chromium but does not install operating-system packages or elevate itself. If only the Chromium download fails, the other tools still install. Rerun with `--tools-only` once the download is reachable.
 
@@ -38,6 +45,13 @@ The usual install uses T3's official npm launcher for Windows, Linux, and Apple 
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) and [VS Code Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `~/.copilot/skills/` (Copilot CLI honors `COPILOT_HOME`) | Copilot CLI reads `~/.copilot/copilot-instructions.md`; VS Code discovers the skill files |
 
 Open a fresh session or use your client's skill reload command. Try “mock up a product hero for a bicycle shop” or “help me plan a change in this repo.” Clients differ in slash commands and available tools; if a slash command isn't listed, ask for the installed skill by name. Remote or cloud sessions need the pack on their own machine.
+
+### Try the two new on-demand workflows
+
+- **UI Demo:** "Record a 20-second walkthrough of this feature." The agent rehearses the flow, checks the result, then records it in a fresh Playwright browser session. Asking for a mockup or screenshot does not start a recording.
+- **Benchmark Optimization Loop:** "Measure the current load time, compare two changes, and keep only a faster version that still passes the same checks." Testing picks the specialist only when you ask for a measured comparison or improvement.
+
+Neither workflow is always on. There is no separate ECC installation or new MCP to configure.
 
 ## RTK and Tokless
 
