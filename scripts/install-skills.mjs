@@ -14,11 +14,8 @@ const superseded = new Set([
   'imagegen-frontend-web', 'redesign-existing-projects', 'unslop',
 ]);
 const nativeExtras = {
-  codex: ['caveman', 'game-playtest', 'game-studio', 'game-ui-frontend', 'grill-me', 'grilling',
-    'i-have-adhd', 'phaser-2d-game', 'ponytail-audit', 'ponytail-debt',
-    'ponytail-gain', 'ponytail-help', 'ponytail-review', 'react-three-fiber-game',
-    'sprite-pipeline', 'three-webgl-game', 'touchdesigner-mcp', 'unity-agent-workflows',
-    'web-3d-asset-pipeline'],
+  codex: ['caveman', 'grill-me', 'grilling', 'i-have-adhd', 'ponytail-audit', 'ponytail-debt',
+    'ponytail-gain', 'ponytail-help', 'ponytail-review', 'touchdesigner-mcp', 'unity-agent-workflows'],
   claude: ['ponytail-audit', 'ponytail-debt', 'ponytail-gain', 'ponytail-help', 'ponytail-review'],
 };
 const status = (p) => {
@@ -151,15 +148,6 @@ function main() {
       }
     }
 
-    if (agent === 'codex') {
-      const dst = join(dirname(skills), 'references');
-      const src = join(repo, 'codex', 'references');
-      if (status(src) && !status(dst)) {
-        checkParents(dirname(dst));
-        tree(src);
-        steps.push({ dest: dst, label: 'Install Codex references', run: () => cpSync(src, dst, { recursive: true, force: false, errorOnExist: true }) });
-      }
-    }
     if (guidance && !managedRules.has(guidance)) {
       managedRules.add(guidance);
       checkParents(dirname(guidance));
