@@ -41,6 +41,17 @@ test('preview does not write; all targets get identical shared skill bytes', (t)
       assert.equal(existsSync(join(home, folder, excluded)), false);
     }
   }
+  for (const folder of folders) {
+    const taste = join(home, folder, 'design-taste-frontend');
+    const entry = readFileSync(join(taste, 'SKILL.md'), 'utf8');
+    assert.match(entry, /Regular Taste mode/);
+    assert.match(entry, /GPT Taste mode/);
+    for (const mode of ['regular', 'gpt']) {
+      const guide = join('references', mode + '-taste-mode.md');
+      assert.deepEqual(readFileSync(join(taste, guide)),
+        readFileSync(join(root, 'skills', 'design-taste-frontend', guide)));
+    }
+  }
   assert.ok(existsSync(join(home, '.agents', 'skills', 'roblox-architecture', 'SKILL.md')));
   for (const id of ['game-studio', 'game-playtest', 'game-ui-frontend', 'phaser-2d-game', 'react-three-fiber-game', 'sprite-pipeline', 'three-webgl-game', 'web-3d-asset-pipeline', 'web-game-foundations']) assert.equal(existsSync(join(home, '.agents', 'skills', id)), false);
   for (const id of ['unity-agent-workflows', 'touchdesigner-mcp', 'threejs']) assert.ok(existsSync(join(home, '.agents', 'skills', id, 'SKILL.md')));
