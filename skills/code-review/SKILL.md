@@ -5,6 +5,8 @@ description: Review a code change for bugs and regressions, diagnose maintainabi
 
 # Code Review
 
+Use `error-handling` only when reviewing a failure path, and `plankton-code-quality` for an explicit lint or formatting review. Both are on demand; do not install or enable hooks. Use `posture-assessment` when the user explicitly requests a defensive posture review, without running exploits or probing unauthorized targets.
+
 Read the relevant project instructions, diff, connected code, callers, and existing tests before deciding what work to do. Honor an explicit review workflow or specialist. Keep unrelated working changes intact.
 
 ## Choose the route

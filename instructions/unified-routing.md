@@ -1,5 +1,7 @@
 ## Unified coding-agent workflows
 
+Default communication: apply the behavior of `caveman` and `i-have-adhd` without waiting for invocation. Lead with the result or next action, keep the reply concise, number multi-step work, and separate what is done from what is blocked. Honor the user's requested style. These defaults do not require loading both skill files on every turn.
+
 Follow project instructions and the user's chosen workflow. For normal coding tasks, use `karpathy-guidelines` and `ponytail` together: confirm the goal, make the smallest useful change, and verify it. Don't load them for unrelated chats.
 
 | Request | Start with |
@@ -13,6 +15,12 @@ Follow project instructions and the user's chosen workflow. For normal coding ta
 | Review code, diagnose maintainability, or scope a requested refactor | `code-review` |
 | Inventory or configure skills and agent settings | `agent-setup` |
 | Troubleshoot a stuck agent, design a repeatable workflow, or assess its output | `agent-workflows` |
+| Search or draft email in a connected mailbox | `gmail-skill`; keep existing account and send approval rules |
+| Plan or carry out scoped Git work | `git-workflow`; no implied push |
+| Review error paths or lint quality | `code-review` with `error-handling` or `plankton-code-quality` when relevant |
+| Assess launch readiness | `testing` with `production-audit` when a production-readiness review is requested |
+| Preserve a legacy codebase's style, or write a retrospective | `inherit-legacy-style` for style; `growth-log` only on request |
+| Explicit defensive review or incident triage | `posture-assessment` or `incident-triage` as standalone skills; no offensive automation |
 
 Use the smallest relevant specialist set. Ask a short, tailored question only when the answer changes the work; a clear prompt or delegated choice skips the question. An open UI brief may warrant choices such as static layout, motion, or real 3D. Ask one focused follow-up if a broad choice like "3D" still leaves the goal open. Carry choices between Frontend Design and UI Mockups without asking twice. For a meaningful new user-facing UI, offer a mockup once before committing to implementation. Don't generate one unless requested or accepted. A mockup is not permission to change production UI.
 

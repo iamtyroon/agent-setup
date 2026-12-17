@@ -46,6 +46,18 @@ test('preview does not write; all targets get identical shared skill bytes', (t)
   for (const id of ['unity-agent-workflows', 'touchdesigner-mcp', 'threejs']) assert.ok(existsSync(join(home, '.agents', 'skills', id, 'SKILL.md')));
   const doc = readFileSync(join(home, '.gemini', 'GEMINI.md'), 'utf8');
   assert.equal(doc.split('<!-- agent-setup:unified:start -->').length, 2);
+  assert.match(doc, /Default communication:.*caveman.*i-have-adhd/);
+  assert.match(doc, /Posture|posture-assessment/);
+  for (const id of ['caveman', 'i-have-adhd', 'gmail-skill', 'git-workflow', 'error-handling',
+    'growth-log', 'inherit-legacy-style', 'production-audit', 'plankton-code-quality',
+    'posture-assessment', 'incident-triage']) {
+    for (const folder of folders) assert.ok(existsSync(join(home, folder, id, 'SKILL.md')));
+  }
+  for (const id of ['codex-app-threads', 'codex-computer-use', 'codex-in-app-browser',
+    'codex-router', 'codex-router-media']) {
+    assert.ok(existsSync(join(home, '.agents', 'skills', id, 'SKILL.md')));
+    for (const folder of folders.slice(1)) assert.equal(existsSync(join(home, folder, id)), false);
+  }
   assert.match(doc, /frontend-design/);
   assert.match(doc, /Record a walkthrough or demo[^\n]+ui-demo/);
   assert.match(doc, /Benchmark a change[^\n]+testing[^\n]+benchmark-optimization-loop/);

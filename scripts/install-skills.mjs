@@ -14,8 +14,9 @@ const superseded = new Set([
   'imagegen-frontend-web', 'redesign-existing-projects', 'unslop',
 ]);
 const nativeExtras = {
-  codex: ['caveman', 'grill-me', 'grilling', 'i-have-adhd', 'ponytail-audit', 'ponytail-debt',
-    'ponytail-gain', 'ponytail-help', 'ponytail-review', 'touchdesigner-mcp', 'unity-agent-workflows'],
+  codex: ['grill-me', 'grilling', 'ponytail-audit', 'ponytail-debt',
+    'ponytail-gain', 'ponytail-help', 'ponytail-review', 'touchdesigner-mcp', 'unity-agent-workflows',
+    'codex-app-threads', 'codex-computer-use', 'codex-in-app-browser', 'codex-router', 'codex-router-media'],
   claude: ['ponytail-audit', 'ponytail-debt', 'ponytail-gain', 'ponytail-help', 'ponytail-review'],
 };
 const status = (p) => {

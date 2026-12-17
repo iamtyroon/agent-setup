@@ -22,6 +22,8 @@ If they pick a broad area, ask one operational follow-up. For "user flow", ask w
 | Evaluate model, agent or prompt behavior, or regression-test AI-written app code | [AI and regression](references/ai.md) |
 | Measure a baseline, compare implementation variants, or optimize performance, reliability, context, or cost | `benchmark-optimization-loop`; only for an explicit measurement or optimization goal |
 
+For an explicit production-readiness audit, use `production-audit` to supplement the relevant checks. Do not load it for routine verification.
+
 Use one route first and only the specialist it calls for. Load an installed specialist by name or read its installed skill instructions if a native invocation is unavailable. Keep existing skills callable; do not replace their public names. When invoked from another skill, report evidence back without re-entering that skill.
 
 ## Run and report

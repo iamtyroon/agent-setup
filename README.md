@@ -53,6 +53,13 @@ Open a fresh session or use your client's skill reload command. Try “mock up a
 
 Neither workflow is always on. There is no separate ECC installation or new MCP to configure.
 
+### Portable defaults and extra skills
+
+- **Always on:** Caveman and I Have ADHD are shared skills. The installed routing carries their concise, step-first defaults even when a client does not eagerly load skill files. Explicit user preferences override these defaults. For clients that require a manual rules paste, see the routing column above.
+- **On demand:** Gmail, Git Workflow, Error Handling, Growth Log, Inherit Legacy Style, Production Audit, and Plankton Code Quality. Plankton here is a review guide, not an edit hook or a subprocess installer.
+- **Defensive only:** Posture Assessment and Incident Triage are separate opt-in-by-request guides, not an offensive toolkit.
+- **Codex target extras:** Thread, computer-use, in-app browser, router, and router-media guides. These use only capabilities already available in the host; installing the guides does not install a proxy, subscription, connector, or permissions. Other clients that also discover `~/.agents/skills` may see the files but cannot use unavailable Codex capabilities.
+
 ## RTK and Tokless
 
 Both are selected by default in the terminal menu and with `--yes`.
