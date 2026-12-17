@@ -42,9 +42,21 @@ test('preview does not write; all targets get identical shared skill bytes', (t)
     }
   }
   assert.ok(existsSync(join(home, '.agents', 'skills', 'roblox-architecture', 'SKILL.md')));
+  for (const id of ['game-studio', 'game-playtest', 'game-ui-frontend', 'phaser-2d-game', 'react-three-fiber-game', 'sprite-pipeline', 'three-webgl-game', 'web-3d-asset-pipeline', 'web-game-foundations']) assert.equal(existsSync(join(home, '.agents', 'skills', id)), false);
+  for (const id of ['unity-agent-workflows', 'touchdesigner-mcp', 'threejs']) assert.ok(existsSync(join(home, '.agents', 'skills', id, 'SKILL.md')));
   const doc = readFileSync(join(home, '.gemini', 'GEMINI.md'), 'utf8');
   assert.equal(doc.split('<!-- agent-setup:unified:start -->').length, 2);
   assert.match(doc, /frontend-design/);
+  assert.match(doc, /Record a walkthrough or demo[^\n]+ui-demo/);
+  assert.match(doc, /Benchmark a change[^\n]+testing[^\n]+benchmark-optimization-loop/);
+  const testing = readFileSync(join(home, '.agents', 'skills', 'testing', 'SKILL.md'), 'utf8');
+  assert.match(testing, /Measure a baseline[^\n]+benchmark-optimization-loop/);
+  const frontend = readFileSync(join(home, '.agents', 'skills', 'frontend-design', 'SKILL.md'), 'utf8');
+  assert.match(frontend, /Record a walkthrough[^\n]+ui-demo/);
+  for (const id of ['ui-demo', 'benchmark-optimization-loop']) {
+    const license = readFileSync(join(home, '.agents', 'skills', id, 'LICENSE.txt'), 'utf8');
+    assert.match(license, /MIT License/);
+  }
   assert.match(readFileSync(join(home, '.copilot', 'copilot-instructions.md'), 'utf8'), /agent-workflows/);
   assert.equal(existsSync(join(home, '.opencode')), false);
   assert.match(run(home).stdout, /0 action\(s\), 0 different existing skill/);

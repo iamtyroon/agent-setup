@@ -1,0 +1,64 @@
+{
+  "rtk": {
+    "repo": "rtk-ai/rtk",
+    "tag": "v1.4.0",
+    "assets": {
+      "win32-x64": {
+        "asset": "rtk-oss-x86_64-pc-windows-msvc.zip",
+        "sha256": "21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37",
+        "size": 6153146
+      },
+      "darwin-x64": {
+        "asset": "rtk-oss-x86_64-apple-darwin.tar.gz",
+        "sha256": "30c5fb9f9a72008fc0b66788035157cce4d8ff27e8d48bc52ce135fdcc5a615e",
+        "size": 5846592
+      },
+      "darwin-arm64": {
+        "asset": "rtk-oss-aarch64-apple-darwin.tar.gz",
+        "sha256": "a8914701b8b7406924b48f2427e819c79fc6e0a56c7f4ef871301cf4fe1b56cc",
+        "size": 5385439
+      },
+      "linux-x64": {
+        "asset": "rtk-oss-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "73a40ba6c7a1c4d2dc92f59976dfb043203e52d714d20efc906297a254a7a838",
+        "size": 6401239
+      },
+      "linux-arm64": {
+        "asset": "rtk-oss-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "0e36be83aaffe3e7d035547b5c7bd496c27c9b1d0956353ed47fcae39f9f3f08",
+        "size": 5736025
+      }
+    }
+  },
+  "tokless": {
+    "repo": "HoangP8/tokless",
+    "tag": "v1.0.21",
+    "assets": {
+      "win32-x64": {
+        "asset": "tokless-windows-x64.exe",
+        "sha256": "b9a0ea7fc55cecc55c6ca4f9fe3f0d057e941e68e8abf8b362b3d5ab47088fc7",
+        "size": 15116288
+      },
+      "darwin-x64": {
+        "asset": "tokless-darwin-x64",
+        "sha256": "6bd38a77680ebeb430354eeaf4992121cc62941351a39faf9288848d8cc84d99",
+        "size": 10290976
+      },
+      "darwin-arm64": {
+        "asset": "tokless-darwin-arm64",
+        "sha256": "8abf453388b525cc5a5986390433e6e2d4a567fdb5a19a1a9bbcc1a4060416d3",
+        "size": 9801970
+      },
+      "linux-x64": {
+        "asset": "tokless-linux-x64",
+        "sha256": "b759b749fffafe7f4d634f08d79779b598fcf5bc7ef06c1e9aeb3715225a789a",
+        "size": 10068120
+      },
+      "linux-arm64": {
+        "asset": "tokless-linux-arm64",
+        "sha256": "5fbf9d9674d2b929469699630ed16188722528459b6341b3cf2594e47cc9e81d",
+        "size": 9633944
+      }
+    }
+  }
+}

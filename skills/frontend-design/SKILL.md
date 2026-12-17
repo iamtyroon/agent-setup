@@ -108,5 +108,6 @@ Use this skill as the frontend entry point. Inspect the brief and existing code 
 | Motion, gesture feel, or a standout effect | Use **ui-motion**. Choose its interaction guidance for functional motion or its Showcase mode for a deliberate signature effect. Use **gsap** only when the project uses it or a justified effect needs it; use **threejs** only for real 3D. |
 | Real interactive 3D | Use **threejs** for the relevant chapter if the stack matches. Do not load it for a flat graphic with depth cues. |
 | Verify a rendered change or debug behavior | Use **browser-qa** when a runnable UI and browser are available; **click-path-audit** for state-transition bugs; **e2e-testing** when repeatable coverage is requested or justified. |
+| Record a walkthrough of the running UI | Use **ui-demo** when a recording is requested. For a mockup, screenshot, or routine verification, stay on the corresponding route. |
 
 Keep user and project requirements authoritative. No workflow implies permission to install dependencies, activate hooks, publish, or expand the scope. If the requested specialist is unavailable, continue with the brief and existing project rules rather than installing it.

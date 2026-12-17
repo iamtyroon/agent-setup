@@ -39,6 +39,6 @@ unless the user names the specific one.
 
 ## Verification
 
-- Parse `install.ps1`, run `bash -n install.sh`, and run `node --test scripts/install-skills.test.mjs`.
+- Parse `install.ps1`, run `bash -n install.sh`, and run `node --test scripts/install-skills.test.mjs scripts/install-tools.test.mjs`.
 - Run `node scripts/sync-codex-config.mjs --check` against a temporary config when changing sync behavior.
 - Review `git diff` before commit.

@@ -4,10 +4,10 @@ Portable Codex support has three layers:
 
 - `.codex/config.toml` — project-local sandbox, web, multi-agent, and MCP baseline.
 - `.codex/agents/` — explorer, reviewer, and documentation-researcher role layers.
-- `codex/skills/` and `codex/references/` — vendored skills and supporting references.
+- `codex/skills/` — vendored skills.
 
 The default installer copies the shared pack and selected Codex extras into
-`~/.agents/skills/`, along with missing game references. It updates only its
+`~/.agents/skills/` and updates only its
 marked routing block in `$CODEX_HOME/AGENTS.md` (default `~/.codex/AGENTS.md`).
 Existing skills with different content, role files, MCP config, and credentials
 are not overwritten.
@@ -15,7 +15,9 @@ are not overwritten.
 If you explicitly want the optional Codex config template, review
 `.codex/config.toml` and use `scripts/sync-codex-config.mjs` in check mode before
 applying it. Review and copy any desired roles from `.codex/agents/` separately.
-The repo root `AGENTS.md` is project-specific.
+The repo root `AGENTS.md` is project-specific. Use GitHub CLI (`gh`), not the old GitHub MCP.
+
+See [optional editor connections](../instructions/optional-editor-connections.md) for Roblox Studio, Godot, and Node REPL.
 
 ## Vendored skills
 
@@ -32,14 +34,8 @@ without relying on a live marketplace install.
 | `roblox-brain` | [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | 28 focused Roblox/Luau/Studio skills: architecture, networking, UI, data, performance, security, tooling, and publishing |
 | `unity-agent-workflows` | [AUN-PN/unity-agent-workflows](https://github.com/AUN-PN/unity-agent-workflows) | Unity project discovery, runtime-owner proof, visible-output validation, UI/scene/asset gates, and cleanup |
 | `malware-analysis-static` | [guelfoweb/malware-analysis-static](https://github.com/guelfoweb/malware-analysis-static) | Static malware analysis and reverse engineering with isolated-lab warnings, evidence preservation, staged analysis, and report structure |
-| `game-studio` slice | [openai/plugins](https://github.com/openai/plugins/tree/main/plugins/game-studio) | Browser-game routing for R3F, vanilla Three/WebGL, 3D assets, game UI, architecture, and playtesting |
 | `touchdesigner-mcp` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent/tree/main/skills/creative/touchdesigner-mcp) | TouchDesigner operator workflows, audio-reactive GLSL, compositing, projection, particles, MIDI/OSC, Python, and twozero MCP guidance |
 
-The `game-studio` slice includes `react-three-fiber-game`, `three-webgl-game`,
-`web-3d-asset-pipeline`, `web-game-foundations`, `game-ui-frontend`,
-`game-playtest`, `game-studio`, `phaser-2d-game`, and `sprite-pipeline`. Its
-shared references are copied to the user-wide `.agents/references` directory so
-relative playbooks resolve. Sprite-processing scripts are intentionally excluded.
 
 The shared pack supersedes the old Impeccable and Unslop defaults. The legacy static-analysis bundle is preserved in this repo but not included in the automatic install. Roblox child skills are installed as individual folders; other existing skills are not removed.
 
@@ -48,7 +44,6 @@ Snapshot refs: `impeccable@f88b2837a7d7`, `unslop@d81f5196167d`,
 `roblox-brain@856f0fa27717106c5cf1d305368dd4eb72ff76cb`,
 `unity-agent-workflows@6ab1853f964b2396da4b8933a5cb8826111d693b`,
 `malware-analysis-static@6eba45bb6cdcd9e3871236c1e956dbcf3624dfa7`,
-`openai/plugins@11c74d6ba24d3a6d48f54a194cd00ef3beea18f9`,
 `hermes-agent@5dd15872a6878a19b9b5478b6968b38f48dd311f`.
 
 TouchDesigner installation is docs-only. The upstream setup script is not
