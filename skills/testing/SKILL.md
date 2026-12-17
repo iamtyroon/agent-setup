@@ -17,6 +17,8 @@ If they pick a broad area, ask one operational follow-up. For "user flow", ask w
 
 | Goal | Start here |
 |---|---|
+| Create or refresh a reusable project verification map | [Verification maps](references/verification-maps.md); read a matching existing card for ordinary checks, but don't create one unasked |
+| Diagnose a hard-to-reproduce, recurring, or unexplained app bug | [Hard-bug diagnosis](references/hard-bug-diagnosis.md); ordinary regressions only |
 | Verify a fix, check build readiness, or write a test first | [Change verification](references/change.md) |
 | Check a rendered page, trace a state bug, or cover a complete web/desktop journey | [User journeys](references/journey.md) |
 | Evaluate model, agent or prompt behavior, or regression-test AI-written app code | [AI and regression](references/ai.md) |

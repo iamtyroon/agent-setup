@@ -74,6 +74,18 @@ test('preview does not write; all targets get identical shared skill bytes', (t)
   assert.match(doc, /Benchmark a change[^\n]+testing[^\n]+benchmark-optimization-loop/);
   const testing = readFileSync(join(home, '.agents', 'skills', 'testing', 'SKILL.md'), 'utf8');
   assert.match(testing, /Measure a baseline[^\n]+benchmark-optimization-loop/);
+  for (const folder of folders) {
+    for (const [skill, reference] of [
+      ['testing', 'verification-maps.md'],
+      ['testing', 'hard-bug-diagnosis.md'],
+      ['agent-workflows', 'repeat-mistake-guardrails.md'],
+    ]) {
+      const route = join(skill, 'references', reference);
+      const installedGuide = readFileSync(join(home, folder, skill, 'SKILL.md'), 'utf8');
+      assert.ok(installedGuide.includes('references/' + reference));
+      assert.deepEqual(readFileSync(join(home, folder, route)), readFileSync(join(root, 'skills', route)));
+    }
+  }
   const frontend = readFileSync(join(home, '.agents', 'skills', 'frontend-design', 'SKILL.md'), 'utf8');
   assert.match(frontend, /Record a walkthrough[^\n]+ui-demo/);
   for (const id of ['ui-demo', 'benchmark-optimization-loop']) {
